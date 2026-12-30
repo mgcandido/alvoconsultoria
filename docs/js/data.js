@@ -929,11 +929,11 @@ const ARTIGOS = [
   {
     id: '10',
     slug: 'resolucao-cgibs-14-2026-aliquota-referencia',
-    titulo: 'Alíquota da CBS para 2027: o TCU calculou 11,3% — e agora?',
-    subtitulo: 'Da projeção do CGIBS (27,91% total) ao cálculo oficial do TCU, e o prazo do Senado até 15/12/2026',
-    resumo: 'Em 28/10/2026 o TCU calculou a alíquota de referência da CBS em 11,3%, acima dos 9,21% que o CGIBS havia projetado. Agora o Senado tem até 15/12/2026 para fixar o percentual oficial para 2027. Entenda o rito, o impacto da transição e por que o número não equivale a aumento direto de imposto.',
+    titulo: 'Alíquota da CBS para 2027: do cálculo do TCU (11,3%) à Resolução do Senado (10,5%)',
+    subtitulo: 'Da projeção do CGIBS ao cálculo do TCU e à Resolução do Senado nº 61/2026: CBS de referência de 10,5% (10,4% cobrada) em 2027',
+    resumo: 'O TCU calculou a CBS de 2027 em 11,3%, mas a Resolução do Senado nº 61/2026 fixou a alíquota de referência em 10,5%. Com a redução transitória de 0,1 ponto, a CBS cobrada é de 10,4%, e a cobrança começa em 01/03/2027. Entenda o rito, a transição e por que o número não equivale a aumento direto de imposto.',
     categoria: 'federal',
-    tags: ['TCU', 'CBS 11,3%', 'Alíquota de Referência', 'Senado', 'CGIBS'],
+    tags: ['TCU', 'CBS 10,5%', 'Resolução 61/2026', 'Alíquota de Referência', 'Senado', 'CGIBS'],
     autor: 'Consultoria Tributária',
     dataPublicacao: '2026-11-10',
     tempoLeitura: 10,
@@ -978,26 +978,45 @@ const ARTIGOS = [
       </div>
       <p>O TCU também calculou o <strong>redutor de 44,2%</strong> aplicável aos fornecimentos para a administração pública direta, autarquias e fundações. O estudo foi encaminhado ao Senado em 10/11/2026. O <strong>IBS ainda não foi calculado</strong> pelo TCU — o processo para o imposto estadual/municipal segue em preparação.</p>
 
-      <h3>O que acontece agora</h3>
+      <h3>O que estava em jogo</h3>
       <ul>
-        <li><strong>Até 15/12/2026</strong>: o Senado deve fixar, por Resolução, a alíquota de referência da CBS para 2027. O relator, senador Eduardo Braga, já sinalizou que vai questionar os critérios do TCU.</li>
-        <li><strong>Se o Senado não deliberar</strong>: prevalece automaticamente o cálculo do TCU (11,3%).</li>
-        <li><strong>Transição 2027–2028</strong>: a LC 214/2025 prevê um redutor transitório de 0,1 ponto — a alíquota efetiva fica em ~11,2%.</li>
-        <li><strong>Importante</strong>: a CBS substitui o PIS e a COFINS; não é um acréscimo de 11,3% sobre os preços. A comparação correta é com a carga atual de PIS/COFINS (9,25% no Lucro Real não-cumulativo).</li>
+        <li><strong>Prazo do Senado (15/12/2026)</strong>: o Senado deveria fixar, por Resolução, a alíquota de referência da CBS para 2027. Sem deliberação, prevaleceria o cálculo do TCU (11,3%).</li>
+        <li><strong>Importante</strong>: a CBS substitui o PIS e a COFINS; não é um acréscimo sobre os preços. A comparação correta é com a carga atual de PIS/COFINS (9,25% no Lucro Real não-cumulativo).</li>
       </ul>
 
-      <h2>5. E o teto de 26,5%?</h2>
+      <h2>5. ATUALIZAÇÃO (dez/2026): o Senado fixou a CBS de 2027 em 10,5%</h2>
+      <p>A <strong>Resolução do Senado Federal nº 61/2026</strong>, publicada em dezembro de 2026, fixou a <strong>alíquota de referência da CBS em 10,5%</strong> para o exercício de <strong>2027</strong>, abaixo dos 11,3% calculados pelo TCU. A resolução também definiu o <strong>redutor de 39,7%</strong> para as compras públicas (o TCU havia calculado 44,2%). A referência vale <strong>apenas para 2027</strong>.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Fonte</th><th>CBS</th><th>Situação</th></tr></thead>
+          <tbody>
+            <tr><td>Teto conservador da LC 214/2025</td><td>8,80%</td><td>Estimativa</td></tr>
+            <tr><td>Projeção do CGIBS (Res. 14/2026)</td><td>9,21%</td><td>Projeção metodológica</td></tr>
+            <tr><td>Cálculo do TCU</td><td>11,30%</td><td>Superado</td></tr>
+            <tr><td><strong>Resolução do Senado nº 61/2026</strong></td><td><strong>10,50%</strong></td><td><strong>Referência oficial de 2027</strong></td></tr>
+            <tr><td><strong>CBS cobrada em 2027 (art. 347 da LC 214/2025)</strong></td><td><strong>10,40%</strong></td><td>Referência menos 0,1 ponto</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>IBS em 2027–2028</strong>: 0,1% (0,05% estadual + 0,05% municipal), conforme o art. 344 da LC 214/2025.</li>
+        <li><strong>Quando começa a cobrança</strong>: segundo o comunicado conjunto da Receita Federal e do CGIBS (dez/2026), o destaque de CBS e IBS nos documentos fiscais segue em teste até <strong>28/02/2027</strong>, sem recolhimento. A incidência e a cobrança começam em <strong>01/03/2027</strong>, e PIS/COFINS continuam exigidos pelas regras atuais até fevereiro.</li>
+        <li><strong>Combustíveis</strong>: têm regime específico, e a alíquota de 10,4% não se aplica a eles.</li>
+        <li><strong>2028 em diante</strong>: a Resolução não fixa a referência dos anos seguintes. Planeje com uma faixa, não com um valor único.</li>
+      </ul>
+
+      <h2>6. E o teto de 26,5%?</h2>
       <p>A LC 214/2025 prevê que, se a soma projetada das alíquotas de referência <strong>ultrapassar 26,5%</strong>, o Executivo deve <strong>enviar ao Congresso projeto de lei complementar</strong> para ajustá-las. Ou seja, o teto é um gatilho político e orçamentário — não um limite automático que impeça o CGIBS de projetar números maiores.</p>
 
-      <h2>6. O que muda na prática para a sua empresa</h2>
+      <h2>7. O que muda na prática para a sua empresa</h2>
       <ul>
         <li><strong>Hoje (2026):</strong> emitir com os códigos CST IBS/CBS e cClassTrib e usar as alíquotas de teste (CBS 0,9% + IBS 0,1%), com compensação em PIS/COFINS.</li>
-        <li><strong>Em 2027:</strong> a CBS começa a ser cobrada integralmente. A alíquota de referência oficial deve ser publicada em Resolução do Senado antes do início do exercício.</li>
+        <li><strong>Em 2027:</strong> janeiro e fevereiro são de teste, com destaque de CBS 10,4% e IBS 0,1% sem recolhimento. A cobrança da CBS começa em 01/03/2027. Regularize o CNPJ técnico e as habilitações até 28/02/2027, sem penalidades.</li>
         <li><strong>Precificação:</strong> faça cenários com dois pontos — o teto conservador de 26,5% e a projeção atual de 27,91%. Em serviços e indústrias com muitos créditos, a diferença de carga efetiva tende a ser menor do que a nominal sugere.</li>
       </ul>
 
-      <h2>7. Conclusão</h2>
-      <p>O cenário evoluiu em três etapas: a LC 214/2025 fixou um <strong>teto conservador de 8,8%</strong> para a CBS, o CGIBS projetou <strong>9,21%</strong> em julho e o TCU calculou <strong>11,3%</strong> em outubro. A palavra final cabe ao <strong>Senado, até 15/12/2026</strong>. Isso <strong>não significa aumento direto</strong> de imposto, já que a CBS substitui PIS/COFINS, mas é um sinal claro de que o planejamento tributário prudente deve trabalhar com uma faixa, não com um valor único, até a publicação da Resolução do Senado.</p>
+      <h2>8. Conclusão</h2>
+      <p>O cenário evoluiu em três etapas: a LC 214/2025 fixou um <strong>teto conservador de 8,8%</strong> para a CBS, o CGIBS projetou <strong>9,21%</strong> em julho o TCU calculou <strong>11,3%</strong> em outubro e o <strong>Senado fixou 10,5%</strong> em dezembro (Resolução nº 61/2026), com 10,4% efetivamente cobrados em 2027. Isso <strong>não significa aumento direto</strong> de imposto, já que a CBS substitui PIS/COFINS, mas o planejamento tributário prudente deve trabalhar com uma faixa, e não com um valor único, já que a Resolução fixa a referência apenas para 2027.</p>
     `
   }
 ];
