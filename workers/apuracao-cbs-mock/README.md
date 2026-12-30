@@ -2,6 +2,9 @@
 
 Reproduz o comportamento documentado em [docs.receitafederal.gov.br/apuracao-cbs](https://docs.receitafederal.gov.br/apuracao-cbs/) (v2.0, dez/2026) **sem ligação com os sistemas reais da Receita**. Serve para o ERP do cliente testar a integração sem precisar de certificado digital, sem allowlist de IP e sem credenciais OAuth2 válidas.
 
+> **Instância pública disponível:** `https://apuracao-cbs-mock.marcosgcandido.workers.dev`
+> Healthcheck: [/health](https://apuracao-cbs-mock.marcosgcandido.workers.dev/health). Todas as rotas em `/apuracao-cbs/v2/*` e `/prr-apuracao-cbs/v2/*` precisam de `Authorization: Bearer <qualquer coisa>`. Sem garantia de disponibilidade — para testes dedicados, faça seu próprio deploy (instruções abaixo).
+
 ## O que o mock aceita
 
 Prefixo `/apuracao-cbs/v2` (produção) ou `/prr-apuracao-cbs/v2` (Produção Restrita):
