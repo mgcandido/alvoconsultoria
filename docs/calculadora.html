@@ -535,11 +535,13 @@
        Modelo portado de mcp-fiscal-brasil (MIT, (c) 2026 Nikolas DeHor). */
     (function () {
       const CBS_REF = 8.8, IBS_REF = 17.7;
+      // Biênio 2027–2028 (LC 214/2025, arts. 344 e 347): redução de 0,1 p.p. na CBS e IBS de teste de 0,1%.
+      const CBS_REF_2027 = 10.5, REDUCAO_CBS = 0.1, IBS_TESTE = 0.1;
       const FRAC_IBS = { 2026:0, 2027:0, 2028:0, 2029:0.10, 2030:0.20, 2031:0.30, 2032:0.40, 2033:1.00 };
       const NOTAS = {
         2026: "Fase de teste: CBS 0,9% + IBS 0,1%, compensáveis no PIS/COFINS. Impacto adicional líquido próximo de zero.",
-        2027: "CBS plena substitui PIS/COFINS. IPI zerado (exceto ZFM). ICMS e ISS seguem integrais.",
-        2028: "Consolidação da CBS. ICMS e ISS permanecem integrais; o IBS ainda não os reduz.",
+        2027: "CBS de 10,4% (referência de 10,5% da Res. Senado nº 61/2026, menos 0,1 ponto) + IBS de 0,1%. Cobrança a partir de 01/03/2027; janeiro e fevereiro são de teste. IPI zerado (exceto ZFM). ICMS e ISS seguem integrais.",
+        2028: "CBS estimada em 8,7% (referência estimada de 8,8% menos 0,1 ponto) + IBS de 0,1%. A diferença para 2027 vem da troca da alíquota oficial pela estimativa do modelo, e não de uma redução prevista em lei. ICMS e ISS seguem integrais.",
         2029: "Início da redução: ICMS/ISS recuam para 90% e o IBS assume 10% da carga de referência.",
         2030: "ICMS/ISS em 80%; o IBS assume 20% da carga de referência.",
         2031: "ICMS/ISS em 70%; o IBS assume 30% da carga de referência.",
@@ -567,7 +569,7 @@
         const f = FRAC_IBS[ano], rest = 1 - f;
         let antiga, nova;
         if (ano === 2026) { antiga = pc + icmsIss; nova = 0; }
-        else if (ano === 2027 || ano === 2028) { antiga = icmsIss; nova = CBS_REF; }
+        else if (ano === 2027 || ano === 2028) { antiga = icmsIss; nova = (ano === 2027 ? CBS_REF_2027 : CBS_REF) - REDUCAO_CBS + IBS_TESTE; }
         else { antiga = icmsIss * rest; nova = CBS_REF + IBS_REF * f; }
         const total = antiga + nova;
         return { ano, antiga:+antiga.toFixed(2), nova:+nova.toFixed(2), total:+total.toFixed(2), reais:+(fat*total/100).toFixed(2), nota:NOTAS[ano] };
@@ -631,7 +633,8 @@
           `Setor: ${esc(setor)}. Regime atual: ${esc(regime)}.`,
           `Alíquota ${esc(nomeTrib)}: ${fmtPct(icmsIss)} (${infTrib}; varia por estado/município).`,
           `PIS/COFINS: ${fmtPct(pc)} (padrão para ${esc(regime)}).`,
-          `CBS de referência: ${fmtPct(CBS_REF)} (substitui PIS/COFINS a partir de 2027).`,
+          `CBS de 2027: referência de 10,50% (Res. Senado nº 61/2026) menos 0,10 ponto = 10,40%, mais IBS de teste de 0,10%.`,
+          `CBS de referência estimada a partir de 2028: ${fmtPct(CBS_REF)} (menos 0,10 ponto em 2028).`,
           `IBS de referência: ${fmtPct(IBS_REF)} (alíquota plena em 2033).`,
           `Cronograma IBS/(ICMS-ISS): 10%/90% em 2029, 20%/80% em 2030, 30%/70% em 2031, 40%/60% em 2032, 100%/0% em 2033.`,
           `2026 é fase de teste com compensação; impacto adicional líquido assumido como zero.`
