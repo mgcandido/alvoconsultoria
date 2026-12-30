@@ -156,6 +156,27 @@
     .apur-pg__addchave:hover { border-color: var(--color-primary-light); color: var(--text-accent); }
     .apur-pg__parcial { display: none; }
     .apur-pg__parcial.show { display: contents; }
+
+    /* Relatório do validador de retorno */
+    .apur-val { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-lg); margin-top: var(--space-lg); }
+    .apur-val__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-md); }
+    .apur-val__title { display: flex; align-items: center; gap: .5rem; color: var(--text-primary); font-weight: 600; font-size: 1rem; }
+    .apur-val__badge { font-family: var(--font-mono); font-size: .72rem; padding: .25rem .6rem; border-radius: 4px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .apur-val__badge--ok { background: rgba(5,150,105,.15); color: var(--text-accent); border: 1px solid rgba(5,150,105,.4); }
+    .apur-val__badge--warn { background: rgba(234,179,8,.15); color: #facc15; border: 1px solid rgba(234,179,8,.4); }
+    .apur-val__badge--err { background: rgba(239,68,68,.15); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+    .apur-val__counts { display: flex; gap: .6rem; font-size: .82rem; color: var(--text-muted); }
+    .apur-val__counts strong { color: var(--text-primary); font-family: var(--font-mono); }
+    .apur-val__section { margin-top: var(--space-md); }
+    .apur-val__section h5 { font-size: .85rem; color: var(--text-secondary); margin: 0 0 .5rem; display: flex; align-items: center; gap: .4rem; }
+    .apur-val__section h5 .ph { font-size: 1.05rem; }
+    .apur-val__item { background: #0b1220; border-left: 3px solid var(--border-color); padding: .5rem .75rem; margin-bottom: .35rem; border-radius: 4px; font-size: .82rem; color: var(--text-secondary); line-height: 1.5; }
+    .apur-val__item--err { border-left-color: #ef4444; }
+    .apur-val__item--warn { border-left-color: #eab308; }
+    .apur-val__item--info { border-left-color: #0891b2; }
+    .apur-val__item code { font-family: var(--font-mono); background: var(--bg-tertiary); color: var(--text-accent); padding: .1rem .35rem; border-radius: 3px; font-size: .78rem; }
+    .apur-val__item strong { color: var(--text-primary); }
+    .apur-val__empty { color: var(--text-muted); font-size: .82rem; font-style: italic; }
   </style>
 
   <script type="application/ld+json">
@@ -635,6 +656,7 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
         <textarea id="apurJson" placeholder='Cole aqui o JSON de retorno (débitos, créditos ou pagamentos)…' style="width:100%; min-height:160px; background:#0b1220; color:var(--text-primary); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--space-md); font-family:var(--font-mono); font-size:.85rem; resize:vertical;"></textarea>
         <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-md);">
           <button id="apurParse" class="btn btn--primary" type="button"><i class="ph ph-magic-wand"></i> Interpretar</button>
+          <button id="apurValidate" class="btn btn--outline" type="button"><i class="ph ph-check-fat"></i> Validar schema</button>
           <button id="apurSample" class="btn btn--outline" type="button"><i class="ph ph-sparkle"></i> Carregar exemplo</button>
           <button id="apurClear" class="btn btn--outline" type="button"><i class="ph ph-trash"></i> Limpar</button>
         </div>
@@ -957,6 +979,7 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
       const txt = document.getElementById('apurJson');
       const out = document.getElementById('apurOut');
       const btnParse = document.getElementById('apurParse');
+      const btnValidate = document.getElementById('apurValidate');
       const btnSample = document.getElementById('apurSample');
       const btnClear = document.getElementById('apurClear');
       if (!txt || !out) return;
@@ -973,6 +996,14 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
         const titulo = {debitos:'Débitos de CBS', creditos:'Créditos de CBS', pagamentos:'Pagamentos'}[tipo];
         const corpo = {debitos: renderDebitos, creditos: renderCreditos, pagamentos: renderPagamentos}[tipo](data);
         out.innerHTML = `<div class="apur-dict"><h4><i class="ph ph-check-circle" style="color:var(--text-accent)"></i> ${titulo} · interpretado</h4>${corpo}</div>`;
+      });
+
+      btnValidate.addEventListener('click', () => {
+        const raw = txt.value.trim();
+        if (!raw) return err('Cole um JSON para validar.');
+        let data;
+        try { data = JSON.parse(raw); } catch (e) { return err('JSON inválido: ' + e.message); }
+        out.innerHTML = renderValidationReport(validateRetorno(data));
       });
 
       btnClear.addEventListener('click', () => { txt.value = ''; out.innerHTML = ''; });
@@ -993,6 +1024,145 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
           }]
         }, null, 2);
       });
+    }
+
+    // ===== Validador de arquivo de retorno =====
+    // Checa estrutura, tipos, enums e coerência conforme o schema JSON v1.3+ das APIs de débitos, créditos,
+    // pagamentos e recolhimentos da Apuração Assistida (docs.receitafederal.gov.br/apuracao-cbs).
+    function validateRetorno(data) {
+      const errs = [], warns = [], infos = [];
+      const addE = (campo, msg) => errs.push({ campo, msg });
+      const addW = (campo, msg) => warns.push({ campo, msg });
+      const addI = (campo, msg) => infos.push({ campo, msg });
+
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+      const isArr = Array.isArray;
+      const isStr = v => typeof v === 'string';
+      const isNum = v => typeof v === 'number' && Number.isFinite(v);
+
+      let tipo = null;
+      function finalize() { return { errs, warns, infos, tipo }; }
+
+      if (!isObj(data)) { addE('(raiz)', 'A raiz deve ser um objeto JSON.'); return finalize(); }
+
+      // Campos de envelope (comuns às consultas assíncronas)
+      const envelope = ['tiqueteSolicitacao', 'ni', 'niConsumidor', 'geradoEm'];
+      envelope.forEach(k => { if (!(k in data)) addW(k, 'Campo de envelope ausente (recomendado pelo schema).'); });
+      if ('tiqueteSolicitacao' in data && !isStr(data.tiqueteSolicitacao)) addE('tiqueteSolicitacao', 'Deve ser string (UUID).');
+      if ('ni' in data && !isStr(data.ni)) addE('ni', 'Deve ser string (CNPJ-base ou CPF).');
+      if ('ni' in data && isStr(data.ni) && !/^\d{8,14}$/.test(data.ni)) addW('ni', 'Esperado numérico com 8 (CNPJ-base) a 14 dígitos.');
+      if ('geradoEm' in data && isStr(data.geradoEm) && isNaN(new Date(data.geradoEm))) addW('geradoEm', 'Formato ISO 8601 esperado (ex.: 2026-11-24T14:30:00Z).');
+
+      // apuracao[]
+      if (!('apuracao' in data)) { addE('apuracao', 'Campo obrigatório ausente. Esperado: array com um item por período de apuração.'); return finalize(); }
+      if (!isArr(data.apuracao)) { addE('apuracao', 'Deve ser um array (lista de períodos de apuração).'); return finalize(); }
+      if (!data.apuracao.length) addW('apuracao', 'Array vazio — a RFB retorna um item por PA consultado.');
+
+      // Detecta o tipo pelo primeiro item com dados
+      for (const ap of data.apuracao) {
+        if (isObj(ap)) {
+          if (isArr(ap.debitos))       { tipo = 'debitos';       break; }
+          if (isArr(ap.creditos))      { tipo = 'creditos';      break; }
+          if (isArr(ap.pagamentos))    { tipo = 'pagamentos';    break; }
+          if (isArr(ap.recolhimentos)) { tipo = 'recolhimentos'; break; }
+        }
+      }
+      if (!tipo) { addE('apuracao[].{debitos|creditos|pagamentos|recolhimentos}', 'Nenhum dos arrays conhecidos foi encontrado. Verifique o endpoint que gerou o arquivo.'); return finalize(); }
+      addI('tipo', `Formato detectado: ${tipo}.`);
+
+      data.apuracao.forEach((ap, i) => {
+        const prefix = `apuracao[${i}]`;
+        if (!isObj(ap)) { addE(prefix, 'Deve ser um objeto.'); return; }
+        if (!('pa' in ap)) addE(`${prefix}.pa`, 'Período de apuração ausente.');
+        else if (!isStr(ap.pa) || !/^(0[1-9]|1[0-2])\/\d{4}$/.test(ap.pa)) addE(`${prefix}.pa`, `Esperado MM/AAAA. Recebido: <code>${esc(ap.pa)}</code>.`);
+
+        const itens = ap[tipo];
+        if (!isArr(itens)) { addE(`${prefix}.${tipo}`, 'Deve ser um array.'); return; }
+        if (!itens.length) addW(`${prefix}.${tipo}`, 'Array vazio para o PA.');
+
+        itens.forEach((it, j) => validateItem(it, `${prefix}.${tipo}[${j}]`, tipo, addE, addW, isObj, isStr, isNum));
+
+        // Coerência resumo × soma (quando houver)
+        if (isObj(ap.resumo)) {
+          const soma = itens.reduce((acc, it) => acc + (isNum(it.cbs && it.cbs.apurado) ? it.cbs.apurado : 0), 0);
+          if (isNum(ap.resumo.totalApurado) && Math.abs(ap.resumo.totalApurado - soma) > 0.01) {
+            addW(`${prefix}.resumo.totalApurado`, `Soma dos itens (${soma.toFixed(2)}) difere de resumo.totalApurado (${ap.resumo.totalApurado.toFixed(2)}).`);
+          }
+        }
+      });
+
+      return finalize();
+    }
+
+    // Valida um item individual (débito, crédito, pagamento ou recolhimento)
+    function validateItem(it, prefix, tipo, addE, addW, isObj, isStr, isNum) {
+      const esc = s => (s == null ? '—' : String(s)).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+      if (!isObj(it)) { addE(prefix, 'Deve ser um objeto.'); return; }
+
+      // Campos comuns
+      if ('origem' in it && !ORIGEM[it.origem]) addW(`${prefix}.origem`, `Código de origem desconhecido: <code>${esc(it.origem)}</code> (consulte a tabela de domínios).`);
+      if ('documento' in it && !DOCUMENTO[it.documento]) addW(`${prefix}.documento`, `Tipo de documento desconhecido: <code>${esc(it.documento)}</code>.`);
+      if (!('chave' in it)) addW(`${prefix}.chave`, 'Chave do DF-e ausente.');
+      else if (isStr(it.chave) && !/^\d{44}$/.test(it.chave) && !/^\d{50}$/.test(it.chave)) addW(`${prefix}.chave`, `Esperado 44 (NF-e/NFC-e/CT-e) ou 50 dígitos (NFS-e). Recebido: ${it.chave.length} caracteres.`);
+      if ('emissao' in it && isStr(it.emissao) && !/^\d{4}-\d{2}-\d{2}/.test(it.emissao)) addW(`${prefix}.emissao`, 'Esperado AAAA-MM-DD ou AAAA-MM-DDTHH:MM:SSZ.');
+
+      // cbs/valores
+      if (tipo === 'debitos' || tipo === 'creditos') {
+        if (!isObj(it.cbs)) addE(`${prefix}.cbs`, 'Objeto <code>cbs</code> obrigatório (apurado, saldoDevedor etc.).');
+        else {
+          ['apurado', 'saldoDevedor'].forEach(f => { if (!isNum(it.cbs[f])) addW(`${prefix}.cbs.${f}`, 'Deve ser número.'); });
+          if (isNum(it.cbs.apurado) && it.cbs.apurado < 0) addW(`${prefix}.cbs.apurado`, 'Valor negativo — a RFB usa números não-negativos (lançamentos de estorno vêm com <code>origem</code> específico).');
+        }
+      }
+      if (tipo === 'pagamentos') {
+        if (!isNum(it.valor) && !isObj(it.cbs)) addW(`${prefix}.valor`, 'Pagamento sem campo numérico <code>valor</code>/<code>cbs.pago</code>.');
+      }
+      if (tipo === 'recolhimentos') {
+        if (!isNum(it.valorPrincipal) && !isObj(it.cbs)) addW(`${prefix}.valorPrincipal`, 'Recolhimento sem campo numérico <code>valorPrincipal</code>/<code>cbs.pago</code>.');
+      }
+
+      // cClassTrib (6 dígitos)
+      if ('cClassTrib' in it && (!isStr(it.cClassTrib) || !/^\d{6}$/.test(it.cClassTrib))) addW(`${prefix}.cClassTrib`, 'Esperado string com 6 dígitos.');
+
+      // emitente / destinatário
+      ['emitente', 'destinatario'].forEach(k => {
+        if (k in it && !isObj(it[k])) addW(`${prefix}.${k}`, 'Esperado objeto { ni: string }.');
+        else if (isObj(it[k]) && it[k].ni && !/^\d{11,14}$/.test(it[k].ni)) addW(`${prefix}.${k}.ni`, 'NI deve ter 11 (CPF) ou 14 (CNPJ) dígitos.');
+      });
+    }
+
+    function renderValidationReport(res) {
+      const esc = s => (s == null ? '' : String(s)).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+      const total = res.errs.length + res.warns.length;
+      let badgeCls = 'ok', badgeTxt = 'conforme';
+      if (res.errs.length) { badgeCls = 'err'; badgeTxt = 'erros encontrados'; }
+      else if (res.warns.length) { badgeCls = 'warn'; badgeTxt = 'conforme com avisos'; }
+
+      const section = (titulo, items, cls, icon) => items.length ? `
+        <div class="apur-val__section">
+          <h5><i class="ph-fill ${icon}"></i> ${esc(titulo)} (${items.length})</h5>
+          ${items.map(it => `<div class="apur-val__item apur-val__item--${cls}"><strong>${esc(it.campo)}</strong> — ${it.msg}</div>`).join('')}
+        </div>` : '';
+
+      const header = `
+        <div class="apur-val__head">
+          <div class="apur-val__title">
+            <i class="ph-fill ph-shield-check" style="color:var(--text-accent);"></i>
+            Relatório de validação${res.tipo ? ` · ${esc(res.tipo)}` : ''}
+          </div>
+          <div style="display:flex; gap:var(--space-sm); align-items:center; flex-wrap:wrap;">
+            <span class="apur-val__counts"><strong>${res.errs.length}</strong> erros · <strong>${res.warns.length}</strong> avisos</span>
+            <span class="apur-val__badge apur-val__badge--${badgeCls}">${badgeTxt}</span>
+          </div>
+        </div>`;
+
+      const body = total || res.infos.length
+        ? section('Erros (bloqueantes)', res.errs, 'err', 'ph-x-circle') +
+          section('Avisos (recomenda revisar)', res.warns, 'warn', 'ph-warning-circle') +
+          section('Informações', res.infos, 'info', 'ph-info')
+        : '<div class="apur-val__empty">Nenhum problema detectado. O arquivo está em conformidade com a estrutura esperada do schema.</div>';
+
+      return `<div class="apur-val">${header}${body}</div>`;
     }
 
     // ===== Playground de payloads (gera request body e curl para cada endpoint da API v2) =====
