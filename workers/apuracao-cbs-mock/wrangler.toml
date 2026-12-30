@@ -1,0 +1,24 @@
+name = "apuracao-cbs-mock"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Executa como rota de uma zona do Cloudflare (opcional).
+# Depois do deploy, acesse a URL pública do Worker:
+# https://apuracao-cbs-mock.<seu-subdominio>.workers.dev
+#
+# Para publicar o mock num subdomínio do seu domínio, descomente e edite:
+# routes = [
+#   { pattern = "mock-cbs.seudominio.com.br/*", zone_name = "seudominio.com.br" }
+# ]
+
+[observability]
+enabled = true
+
+[vars]
+# Quantidade de segundos simulados de processamento antes do webhook disparar.
+# Em produção a RFB pode levar até 240 minutos; no mock, deixe pequeno.
+MOCK_PROCESSING_SECONDS = "6"
+
+# Allowlist de hosts que podem receber o webhook (vazio = qualquer host HTTPS).
+# Exemplo: "cliente.exemplo.com,localhost"
+WEBHOOK_ALLOWED_HOSTS = ""
