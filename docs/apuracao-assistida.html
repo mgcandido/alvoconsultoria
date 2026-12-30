@@ -177,6 +177,36 @@
     .apur-val__item code { font-family: var(--font-mono); background: var(--bg-tertiary); color: var(--text-accent); padding: .1rem .35rem; border-radius: 3px; font-size: .78rem; }
     .apur-val__item strong { color: var(--text-primary); }
     .apur-val__empty { color: var(--text-muted); font-size: .82rem; font-style: italic; }
+
+    /* Simulador do ciclo completo */
+    .apur-sim { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-lg); }
+    .apur-sim__controls { display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap; margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--border-color); }
+    .apur-sim__controls label { color: var(--text-secondary); font-size: .85rem; display: flex; align-items: center; gap: .4rem; }
+    .apur-sim__controls select { background: #0b1220; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: .4rem .6rem; font-family: var(--font-mono); font-size: .82rem; }
+    .apur-sim__timeline { position: relative; padding-left: 36px; }
+    .apur-sim__timeline::before { content: ''; position: absolute; left: 14px; top: 10px; bottom: 10px; width: 2px; background: var(--border-color); }
+    .apur-sim__step { position: relative; padding: var(--space-md) 0; opacity: .35; transition: opacity .3s; }
+    .apur-sim__step.active { opacity: 1; }
+    .apur-sim__step.done { opacity: .85; }
+    .apur-sim__step-dot { position: absolute; left: -36px; top: var(--space-md); width: 28px; height: 28px; border-radius: 50%; background: var(--bg-tertiary); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-family: var(--font-mono); font-size: .8rem; font-weight: 700; z-index: 1; }
+    .apur-sim__step.active .apur-sim__step-dot { background: var(--color-primary); border-color: var(--color-primary); color: #fff; animation: apurPulse 1.5s ease-in-out infinite; }
+    .apur-sim__step.done .apur-sim__step-dot { background: #059669; border-color: #059669; color: #fff; }
+    .apur-sim__step.err .apur-sim__step-dot { background: #ef4444; border-color: #ef4444; color: #fff; }
+    @keyframes apurPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(37,99,235,.5); } 50% { box-shadow: 0 0 0 8px rgba(37,99,235,0); } }
+    .apur-sim__step h5 { color: var(--text-primary); font-size: .95rem; margin: 0 0 .25rem; display: flex; align-items: center; gap: .5rem; }
+    .apur-sim__step h5 .apur-sim__who { background: var(--bg-tertiary); color: var(--text-muted); padding: .12rem .45rem; border-radius: 3px; font-size: .68rem; font-family: var(--font-mono); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; }
+    .apur-sim__step h5 .apur-sim__who--erp { background: rgba(37,99,235,.15); color: #93c5fd; }
+    .apur-sim__step h5 .apur-sim__who--rfb { background: rgba(5,150,105,.15); color: var(--text-accent); }
+    .apur-sim__step p { color: var(--text-secondary); font-size: .85rem; line-height: 1.55; margin: 0 0 .5rem; }
+    .apur-sim__step-detail { background: #0b1220; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md); margin-top: .5rem; font-family: var(--font-mono); font-size: .78rem; color: var(--text-secondary); line-height: 1.6; white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
+    .apur-sim__progress { height: 4px; background: var(--border-color); border-radius: 2px; overflow: hidden; margin-top: .5rem; }
+    .apur-sim__progress-bar { height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light)); width: 0%; transition: width .2s ease-out; }
+    .apur-sim__log { margin-top: var(--space-md); background: #020617; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: var(--space-md); max-height: 180px; overflow-y: auto; font-family: var(--font-mono); font-size: .78rem; line-height: 1.6; color: var(--text-muted); }
+    .apur-sim__log-line { color: var(--text-secondary); }
+    .apur-sim__log-line--erp { color: #93c5fd; }
+    .apur-sim__log-line--rfb { color: var(--text-accent); }
+    .apur-sim__log-line--err { color: #fca5a5; }
+    .apur-sim__log-line time { color: var(--text-muted); margin-right: .5rem; }
   </style>
 
   <script type="application/ld+json">
@@ -718,6 +748,44 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
         </div>
       </section>
 
+      <!-- Simulador do ciclo completo -->
+      <section class="apur-section" id="simulador">
+        <h2 class="apur-section__title"><i class="ph ph-film-strip"></i> Simulador do ciclo completo</h2>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:var(--space-md);">
+          Veja em movimento como funciona a conversa entre o <strong>seu ERP</strong> e a <strong>Receita Federal</strong> em uma consulta de débitos: abertura → processamento → webhook → download. Escolha um cenário e acompanhe cada passo com o payload que trafega em cada ponta. É <strong>simulação local</strong>, sem chamadas reais à RFB.
+        </p>
+
+        <div class="apur-sim">
+          <div class="apur-sim__controls">
+            <label>
+              <i class="ph ph-list-magnifying-glass"></i> Cenário
+              <select id="simScenario">
+                <option value="sucesso">Sucesso · situacao=CONCLUIDA</option>
+                <option value="erro">Erro · situacao=ERRO (DADOS_PAGAMENTO_RAD_INVALIDOS)</option>
+                <option value="expirada">Expirada · 240 min excedidos</option>
+                <option value="polling">Sem webhook · polling em /situacao</option>
+              </select>
+            </label>
+            <label>
+              <i class="ph ph-timer"></i> Velocidade
+              <select id="simSpeed">
+                <option value="1" selected>1× (normal)</option>
+                <option value="2">2× (rápido)</option>
+                <option value="4">4× (turbo)</option>
+              </select>
+            </label>
+            <button id="simPlay" class="btn btn--primary" type="button"><i class="ph ph-play"></i> Iniciar</button>
+            <button id="simReset" class="btn btn--outline" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Reiniciar</button>
+          </div>
+
+          <div class="apur-sim__timeline" id="simTimeline"></div>
+
+          <div class="apur-sim__log" id="simLog">
+            <div class="apur-sim__log-line"><time>00:00</time>Pronto para começar. Escolha um cenário e clique em <strong>Iniciar</strong>.</div>
+          </div>
+        </div>
+      </section>
+
       <!-- Recursos oficiais -->
       <section class="apur-section">
         <h2 class="apur-section__title"><i class="ph ph-bookmarks"></i> Recursos oficiais</h2>
@@ -815,6 +883,7 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
       renderDict('dictErro', CODIGO_ERRO, k => k);
       initVisualizador();
       initPlayground();
+      initSimuladorCiclo();
     });
 
     // ===== Visualizador do JSON da Apuração Assistida =====
@@ -1468,6 +1537,260 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
 
       renderForm();
       renderOutput();
+    }
+
+    // ===== Simulador do ciclo completo (abertura → processamento → webhook → download) =====
+    function initSimuladorCiclo() {
+      const $ = id => document.getElementById(id);
+      const tl = $('simTimeline');
+      const log = $('simLog');
+      const scenarioSel = $('simScenario');
+      const speedSel = $('simSpeed');
+      const btnPlay = $('simPlay');
+      const btnReset = $('simReset');
+      if (!tl) return;
+
+      let running = false, cancelled = false, startedAt = 0;
+
+      // Cenários -------------------------------------------------------------
+      const SCENARIOS = {
+        sucesso: {
+          label: 'Sucesso',
+          steps: makeSteps({ webhook: 'CONCLUIDA' })
+        },
+        erro: {
+          label: 'Erro',
+          steps: makeSteps({ webhook: 'ERRO', codigoErro: 'DADOS_PAGAMENTO_RAD_INVALIDOS', mensagemErro: 'A soma dos valores principais do DARF deve ser no mínimo R$ 10,00' })
+        },
+        expirada: {
+          label: 'Expirada',
+          steps: makeSteps({ webhook: 'EXPIRADA', mensagemErro: 'Processamento excedeu 240 min.' })
+        },
+        polling: {
+          label: 'Sem webhook',
+          steps: makeSteps({ polling: true, webhook: 'CONCLUIDA' })
+        }
+      };
+
+      function makeSteps(opts) {
+        const tiquete = '692b7b25-44cb-4415-8625-2b9522dd7933.B5E08D55';
+        const urlAssinada = 'https://storage.rfb.gov.br/apuracao-cbs/retornos/692b7b25.json?X-Signature=abc123&expires=...';
+        const steps = [];
+
+        steps.push({
+          who: 'erp', dur: 900, title: 'ERP abre a solicitação',
+          desc: 'O seu sistema faz <code>POST</code> no endpoint <code>/debitos/{cnpj}</code> com um webhook opcional.',
+          detail:
+`POST https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/12345678
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "urlRetorno": "${opts.polling ? '' : 'https://cliente.exemplo.com/webhooks/apuracao-cbs'}"
+}`
+        });
+
+        steps.push({
+          who: 'rfb', dur: 700, title: 'RFB aceita e devolve o tíquete',
+          desc: 'Com HTTP 202, a Receita devolve o <code>tiqueteSolicitacao</code> e o tempo estimado <code>tEASegundos</code>. O ERP guarda esse tíquete.',
+          detail:
+`HTTP/1.1 202 Accepted
+
+{
+  "tiqueteSolicitacao": "${tiquete}",
+  "tEASegundos": 180
+}`
+        });
+
+        if (!opts.polling) {
+          steps.push({
+            who: 'rfb', dur: 700, title: 'RFB valida o webhook (HEAD)',
+            desc: 'Antes de processar, a RFB dispara um <code>HEAD</code> no <code>urlRetorno</code> para confirmar que o webhook responde. Se falhar, a solicitação é descartada.',
+            detail:
+`HEAD https://cliente.exemplo.com/webhooks/apuracao-cbs
+Origem: 189.9.61.23
+
+HTTP/1.1 200 OK`
+          });
+        }
+
+        steps.push({
+          who: 'rfb', dur: opts.webhook === 'EXPIRADA' ? 2400 : 1600, progress: true, title: 'RFB processa a apuração',
+          desc: opts.webhook === 'EXPIRADA'
+            ? 'Processamento com volume alto, ultrapassa o limite oficial de <strong>240 minutos</strong>.'
+            : 'Processamento assíncrono (até 240 min oficialmente). O arquivo é gerado e a <code>urlAssinada</code> fica válida por 48 horas.',
+          detail: opts.webhook === 'EXPIRADA'
+            ? '… agregando documentos fiscais …\n… cruzando CBS por PA …\n[TIMEOUT 240 min excedido]'
+            : '… agregando documentos fiscais …\n… cruzando CBS por PA …\n[OK]'
+        });
+
+        if (opts.polling) {
+          steps.push({
+            who: 'erp', dur: 1200, title: 'ERP pergunta a situação (polling)',
+            desc: 'Sem webhook, o ERP consulta <code>GET /situacao/{tiqueteSolicitacao}</code> até receber <code>CONCLUIDA</code>.',
+            detail:
+`GET https://api.receitafederal.gov.br/apuracao-cbs/v2/situacao/${tiquete}
+
+{
+  "tiqueteSolicitacao": "${tiquete}",
+  "situacao": "PROCESSANDO"
+}
+
+… aguarda … refaz o GET …
+
+{
+  "tiqueteSolicitacao": "${tiquete}",
+  "situacao": "CONCLUIDA",
+  "urlAssinada": "${urlAssinada}"
+}`
+          });
+        } else {
+          const payload = opts.webhook === 'CONCLUIDA'
+            ? `{
+  "tiqueteSolicitacao": "${tiquete}",
+  "situacao": "CONCLUIDA",
+  "urlAssinada": "${urlAssinada}",
+  "expiraEm": "2026-12-01T14:30:00Z"
+}`
+            : `{
+  "tiqueteSolicitacao": "${tiquete}",
+  "situacao": "${opts.webhook}",
+  "codigoErro": "${opts.codigoErro || 'TEMPO_PROCESSAMENTO_EXCEDIDO'}",
+  "mensagemErro": "${opts.mensagemErro || ''}"
+}`;
+          steps.push({
+            who: 'rfb', dur: 1000, isErr: opts.webhook !== 'CONCLUIDA',
+            title: opts.webhook === 'CONCLUIDA' ? 'RFB notifica o webhook' : 'RFB notifica falha no webhook',
+            desc: opts.webhook === 'CONCLUIDA'
+              ? 'A Receita envia <code>POST</code> ao <code>urlRetorno</code> com a <code>urlAssinada</code> para download.'
+              : 'A Receita envia o webhook com <code>situacao=' + opts.webhook + '</code> e <code>codigoErro</code>/<code>mensagemErro</code>.',
+            detail:
+`POST https://cliente.exemplo.com/webhooks/apuracao-cbs
+Origem: 189.9.61.23
+Content-Type: application/json
+
+${payload}`
+          });
+        }
+
+        const final = opts.webhook === 'CONCLUIDA' || opts.polling;
+        steps.push({
+          who: 'erp', dur: 1200, isErr: !final,
+          title: final ? 'ERP baixa o arquivo' : 'ERP trata o erro',
+          desc: final
+            ? 'O ERP faz <code>GET</code> no <code>urlAssinada</code>. O arquivo JSON vem com o bloco <code>apuracao[]</code>, pronto para passar pelo <a href="#visualizador" style="color:var(--text-accent)">visualizador</a> e pelo <a href="#visualizador" style="color:var(--text-accent)">validador</a> desta página.'
+            : 'Como a resposta não é <code>CONCLUIDA</code>, o ERP registra o erro, não tenta baixar nada e repete a abertura conforme a sua política de retentativa.',
+          detail: final
+            ? `GET ${urlAssinada}
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "tiqueteSolicitacao": "${tiquete}",
+  "ni": "12345678",
+  "geradoEm": "2026-11-24T14:30:00Z",
+  "apuracao": [
+    { "pa": "11/2026", "debitos": [ /* … itens … */ ] }
+  ]
+}`
+            : `# ERP registra o erro e segue para a próxima tentativa.
+situacao: ${opts.webhook}
+codigoErro: ${opts.codigoErro || 'TEMPO_PROCESSAMENTO_EXCEDIDO'}
+mensagemErro: ${opts.mensagemErro || ''}`
+        });
+
+        return steps;
+      }
+
+      // Render ---------------------------------------------------------------
+      function renderTimeline(scenario) {
+        const steps = SCENARIOS[scenario].steps;
+        tl.innerHTML = steps.map((s, i) => `
+          <div class="apur-sim__step" data-i="${i}">
+            <div class="apur-sim__step-dot">${i + 1}</div>
+            <h5>${escHtml(s.title)} <span class="apur-sim__who apur-sim__who--${s.who}">${s.who.toUpperCase()}</span></h5>
+            <p>${s.desc}</p>
+            <div class="apur-sim__step-detail">${escHtml(s.detail)}</div>
+            ${s.progress ? '<div class="apur-sim__progress"><div class="apur-sim__progress-bar"></div></div>' : ''}
+          </div>`).join('');
+      }
+
+      function escHtml(s) { return String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+      function logLine(cls, txt) {
+        const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+        const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+        const ss = String(elapsed % 60).padStart(2, '0');
+        const line = document.createElement('div');
+        line.className = 'apur-sim__log-line apur-sim__log-line--' + cls;
+        line.innerHTML = `<time>${mm}:${ss}</time>${txt}`;
+        log.appendChild(line);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function wait(ms) {
+        return new Promise(resolve => {
+          const t = setTimeout(resolve, ms);
+          const check = setInterval(() => { if (cancelled) { clearTimeout(t); clearInterval(check); resolve(); } }, 50);
+        });
+      }
+
+      async function play() {
+        if (running) return;
+        running = true; cancelled = false; startedAt = Date.now();
+        btnPlay.innerHTML = '<i class="ph ph-stop"></i> Parar';
+        log.innerHTML = '';
+        const scenario = scenarioSel.value;
+        const speed = parseFloat(speedSel.value) || 1;
+        renderTimeline(scenario);
+        const steps = SCENARIOS[scenario].steps;
+
+        logLine('erp', `Iniciando cenário: <strong>${escHtml(SCENARIOS[scenario].label)}</strong> (×${speed}).`);
+
+        for (let i = 0; i < steps.length; i++) {
+          if (cancelled) break;
+          const node = tl.querySelector(`[data-i="${i}"]`);
+          node.classList.add('active');
+          const s = steps[i];
+          logLine(s.who, `<strong>${escHtml(s.title)}</strong>`);
+
+          if (s.progress) {
+            const bar = node.querySelector('.apur-sim__progress-bar');
+            const total = s.dur / speed;
+            const t0 = Date.now();
+            while (!cancelled && Date.now() - t0 < total) {
+              const pct = Math.min(100, ((Date.now() - t0) / total) * 100);
+              bar.style.width = pct.toFixed(1) + '%';
+              await wait(50);
+            }
+            if (!cancelled) bar.style.width = '100%';
+          } else {
+            await wait(s.dur / speed);
+          }
+
+          node.classList.remove('active');
+          node.classList.add(s.isErr ? 'err' : 'done');
+          if (s.isErr) logLine('err', `<strong>Resultado:</strong> falha neste passo.`);
+        }
+
+        if (!cancelled) logLine('rfb', '<strong>Fim do ciclo.</strong> Recarregue ou mude o cenário.');
+        running = false;
+        btnPlay.innerHTML = '<i class="ph ph-play"></i> Iniciar';
+      }
+
+      function reset() {
+        cancelled = true; running = false;
+        btnPlay.innerHTML = '<i class="ph ph-play"></i> Iniciar';
+        renderTimeline(scenarioSel.value);
+        log.innerHTML = '<div class="apur-sim__log-line"><time>00:00</time>Pronto para começar. Escolha um cenário e clique em <strong>Iniciar</strong>.</div>';
+      }
+
+      btnPlay.addEventListener('click', () => { running ? (cancelled = true) : play(); });
+      btnReset.addEventListener('click', reset);
+      scenarioSel.addEventListener('change', reset);
+
+      renderTimeline(scenarioSel.value);
     }
   </script>
 
