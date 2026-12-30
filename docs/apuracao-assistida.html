@@ -322,22 +322,22 @@
           <div class="apur-ep">
             <span class="apur-ep__method">GET</span>
             <div>
-              <div class="apur-ep__path">/solicitacao/{tiqueteSolicitacao}<span class="apur-ep__tag">status</span></div>
-              <div class="apur-ep__desc">Consulta a situação de uma solicitação aberta (alternativa ao webhook).</div>
+              <div class="apur-ep__path">/situacao/{tiqueteSolicitacao}<span class="apur-ep__tag">status</span></div>
+              <div class="apur-ep__desc">Consulta a situação de uma solicitação aberta (alternativa ao webhook). Com <code>situacao=ERRO</code> ou <code>EXPIRADA</code>, retorna <code>codigoErro</code> e <code>mensagemErro</code>, inclusive os erros das APIs de DARF.</div>
             </div>
           </div>
           <div class="apur-ep">
             <span class="apur-ep__method">POST</span>
             <div>
-              <div class="apur-ep__path">/pcont/{cnpj}<span class="apur-ep__tag">síncrono</span></div>
-              <div class="apur-ep__desc">Gera DARF para pagamento de CBS como <strong>contribuinte (PCONT)</strong>. CNPJ com 14 dígitos. Corpo: <code>pa</code>, <code>opcaoPagamento</code> (PAGAMENTO_PARCIAL/PAGAMENTO_TOTAL), <code>valorDarfParcial</code>.</div>
+              <div class="apur-ep__path">/pcont/{cnpj}<span class="apur-ep__tag">assíncrono</span></div>
+              <div class="apur-ep__desc">Gera DARF para pagamento de CBS como <strong>contribuinte (PCONT)</strong>. CNPJ base com 8 dígitos. Corpo: <code>urlRetorno</code> (opcional), <code>pa</code> (ex.: 08/2026), <code>opcaoPagamento</code> (PAGAMENTO_PARCIAL/PAGAMENTO_TOTAL) e <code>valorDarfParcial</code> (número, no pagamento parcial).</div>
             </div>
           </div>
           <div class="apur-ep">
             <span class="apur-ep__method">POST</span>
             <div>
-              <div class="apur-ep__path">/rad/{cnpj}<span class="apur-ep__tag">síncrono</span></div>
-              <div class="apur-ep__desc">Gera DARF para <strong>Recolhimento pelo Adquirente (RAD)</strong>.</div>
+              <div class="apur-ep__path">/rad/{cnpj}<span class="apur-ep__tag">assíncrono</span></div>
+              <div class="apur-ep__desc">Gera DARF para <strong>Recolhimento pelo Adquirente (RAD)</strong>. Corpo: <code>urlRetorno</code> (opcional), <code>chaveDFE</code> (1 a 99 chaves, até 100 caracteres cada), <code>opcaoPagamento</code> e <code>valorDarfParcial</code> (lista com o mesmo tamanho de <code>chaveDFE</code>, no pagamento parcial). A soma dos valores principais deve ser de, no mínimo, R$ 10,00; senão a situação retorna <code>DADOS_PAGAMENTO_RAD_INVALIDOS</code>.</div>
             </div>
           </div>
           <div class="apur-ep">
@@ -467,14 +467,6 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
         <h2 class="apur-section__title"><i class="ph ph-roadmap"></i> Roadmap: APIs anunciadas pela RFB</h2>
         <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:var(--space-md);">Além das APIs já disponíveis, a Receita Federal anunciou (curso RFB · CFC, Módulo 6, jun/2026) as próximas entregas:</p>
         <div class="apur-versions">
-          <div class="apur-ver" style="border-left-color:#f59e0b">
-            <h4>Recolhimento como Adquirente (RAD)</h4>
-            <ul>
-              <li>Geração de DARF para o <strong>adquirente</strong> quitar a CBS do fornecedor</li>
-              <li>Endpoint síncrono análogo ao de PCONT</li>
-              <li>Permite automação do split payment em cenários B2B</li>
-            </ul>
-          </div>
           <div class="apur-ver" style="border-left-color:#ef4444">
             <h4>Apuração do Imposto Seletivo (IS)</h4>
             <ul>
