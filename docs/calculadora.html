@@ -456,7 +456,8 @@
             <select id="ctsimRefCbs">
               <option value="8.8">8,80% — teto conservador LC 214/2025</option>
               <option value="9.21">9,21% — projeção CGIBS (Res. 14/2026)</option>
-              <option value="11.3" selected>11,30% — cálculo oficial TCU (out/2026)</option>
+              <option value="10.5" selected>10,50% — Res. Senado nº 61/2026 (CBS 2027)</option>
+              <option value="11.3">11,30% — cálculo TCU (out/2026, superado pela Resolução)</option>
             </select>
           </div>
           <div class="ctsim__field">
@@ -546,7 +547,7 @@
         2033: "Extinção de ICMS e ISS. IBS pleno — novo sistema de tributação sobre consumo em vigor integral."
       };
       const AVISOS = [
-        "ATUALIZAÇÃO (out–nov/2026) — Em 28/10/2026 o TCU calculou a alíquota de referência da CBS para 2027 em 11,3% (11,3468%), acima dos 9,21% projetados anteriormente pelo CGIBS. O Senado deve fixar o percentual oficial, por Resolução, até 15/12/2026; sem deliberação, prevalece o número do TCU. Na cobrança, há redutor de 0,1 ponto durante a transição (2027–2028), resultando em ~11,2% efetivos. Este simulador mantém a referência conservadora de CBS 8,8% + IBS 17,7% (= 26,5%, o teto da LC 214/2025) enquanto o IBS ainda não é calculado pelo TCU.",
+        "ATUALIZAÇÃO (dez/2026) — A Resolução do Senado nº 61/2026 fixou a alíquota de referência da CBS para 2027 em 10,5% (o TCU havia calculado 11,3%). Na cobrança da transição (2027–2028) há redutor de 0,1 ponto, resultando em 10,4% de CBS, e o IBS fica em 0,1% (0,05% estadual + 0,05% municipal). A referência de 10,5% vale somente para 2027; a partir de 2028 este simulador mantém a estimativa conservadora de CBS 8,8% + IBS 17,7% (= 26,5%, o teto da LC 214/2025).",
         "As alíquotas de referência do IBS (~17,7%) e da CBS (~8,8%) são ESTIMATIVAS e ainda não foram fixadas em lei — serão definidas pelo Comitê Gestor do IBS (CGIBS) e pelo Senado Federal.",
         "Simples Nacional e MEI (estimativa muito aproximada): PIS/COFINS, ICMS e ISS estão embutidos no DAS e não são apurados em separado. O simulador os trata como independentes, o que superestima a carga atual. Optantes entram no novo sistema a partir de 2027, com regras próprias ainda em regulamentação. Use apenas como ordem de grandeza.",
         "A não-cumulatividade (créditos de IBS/CBS) não é modelada nesta versão — empresas com cadeia de créditos podem ter carga efetiva bem diferente.",
