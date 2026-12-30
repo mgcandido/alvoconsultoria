@@ -114,6 +114,48 @@
     .apur-resource__tag { display: inline-block; background: var(--bg-tertiary); color: var(--text-muted); padding: .2rem .55rem; border-radius: 4px; font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; margin-bottom: .5rem; }
     .apur-resource strong { display: block; color: var(--text-accent); font-size: .95rem; margin-bottom: .3rem; }
     .apur-resource span { color: var(--text-muted); font-size: .8rem; }
+
+    /* Playground de payloads */
+    .apur-pg { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-lg); }
+    .apur-pg__tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: var(--space-lg); border-bottom: 1px solid var(--border-color); padding-bottom: var(--space-md); }
+    .apur-pg__tab { background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-secondary); padding: .45rem .9rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: .82rem; cursor: pointer; transition: all .15s; }
+    .apur-pg__tab:hover { color: var(--text-primary); border-color: var(--color-primary-light); }
+    .apur-pg__tab.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+    .apur-pg__grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.5fr); gap: var(--space-lg); }
+    @media (max-width: 860px) { .apur-pg__grid { grid-template-columns: 1fr; } }
+    .apur-pg__form { display: flex; flex-direction: column; gap: var(--space-md); }
+    .apur-pg__field { display: flex; flex-direction: column; gap: .3rem; }
+    .apur-pg__field label { color: var(--text-secondary); font-size: .82rem; font-weight: 600; display: flex; align-items: center; gap: .3rem; }
+    .apur-pg__field label small { color: var(--text-muted); font-weight: 400; font-size: .72rem; }
+    .apur-pg__field input, .apur-pg__field select, .apur-pg__field textarea { background: #0b1220; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: .55rem .7rem; font-family: var(--font-mono); font-size: .85rem; width: 100%; }
+    .apur-pg__field input:focus, .apur-pg__field select:focus, .apur-pg__field textarea:focus { outline: none; border-color: var(--color-primary-light); }
+    .apur-pg__field textarea { min-height: 80px; resize: vertical; line-height: 1.4; }
+    .apur-pg__hint { color: var(--text-muted); font-size: .75rem; margin-top: -.1rem; }
+    .apur-pg__validations { background: rgba(5,150,105,.06); border: 1px solid rgba(5,150,105,.3); border-left: 3px solid #059669; border-radius: var(--radius-sm); padding: .6rem .8rem; font-size: .78rem; color: var(--text-secondary); line-height: 1.5; }
+    .apur-pg__validations.err { background: rgba(239,68,68,.08); border-color: rgba(239,68,68,.4); border-left-color: #ef4444; color: #fca5a5; }
+    .apur-pg__validations.err i { color: #ef4444; }
+    .apur-pg__validations i { color: #10b981; margin-right: .35rem; }
+    .apur-pg__validations ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+    .apur-pg__output { display: flex; flex-direction: column; gap: var(--space-md); }
+    .apur-pg__block { background: #0b1220; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: var(--space-md); position: relative; }
+    .apur-pg__block-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+    .apur-pg__block-head span { color: var(--text-muted); font-size: .72rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .05em; }
+    .apur-pg__copy { background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-secondary); padding: .25rem .6rem; border-radius: 4px; font-size: .72rem; cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; }
+    .apur-pg__copy:hover { color: var(--text-primary); border-color: var(--color-primary-light); }
+    .apur-pg__copy.copied { background: rgba(5,150,105,.2); color: var(--text-accent); border-color: #059669; }
+    .apur-pg__block pre { margin: 0; color: var(--text-primary); font-family: var(--font-mono); font-size: .8rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .apur-pg__method-badge { font-family: var(--font-mono); font-size: .68rem; font-weight: 700; color: #fff; padding: .15rem .4rem; border-radius: 3px; margin-right: .4rem; }
+    .apur-pg__method-badge--POST { background: #059669; }
+    .apur-pg__method-badge--GET { background: #0891b2; }
+    .apur-pg__chavelist { display: flex; flex-direction: column; gap: .3rem; }
+    .apur-pg__chave-row { display: grid; grid-template-columns: 1fr 120px 28px; gap: .4rem; align-items: center; }
+    .apur-pg__chave-row input { width: 100%; }
+    .apur-pg__chave-row button { background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-muted); border-radius: 4px; width: 28px; height: 28px; cursor: pointer; font-size: .9rem; display: flex; align-items: center; justify-content: center; }
+    .apur-pg__chave-row button:hover { color: #ef4444; border-color: #ef4444; }
+    .apur-pg__addchave { background: transparent; border: 1px dashed var(--border-color); color: var(--text-secondary); padding: .35rem .7rem; border-radius: var(--radius-sm); font-size: .78rem; cursor: pointer; align-self: start; }
+    .apur-pg__addchave:hover { border-color: var(--color-primary-light); color: var(--text-accent); }
+    .apur-pg__parcial { display: none; }
+    .apur-pg__parcial.show { display: contents; }
   </style>
 
   <script type="application/ld+json">
@@ -599,6 +641,61 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
         <div id="apurOut" style="margin-top:var(--space-lg);"></div>
       </section>
 
+      <!-- Playground de payloads -->
+      <section class="apur-section" id="playground">
+        <h2 class="apur-section__title"><i class="ph ph-magic-wand"></i> Playground de payloads</h2>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:var(--space-md);">
+          Monte o JSON do request para cada endpoint da API v2 com validação das regras oficiais (chaves DF-e, soma mínima de R$ 10,00, período de apuração, URL de webhook HTTPS). Nenhum dado sai do navegador — a página só gera o payload e o <code>curl</code> para você colar no ERP ou no Postman. <strong>Não</strong> executa chamadas à Receita Federal.
+        </p>
+
+        <div class="apur-pg">
+          <div class="apur-pg__tabs" id="pgTabs">
+            <button class="apur-pg__tab active" data-ep="debitos" type="button">POST /debitos</button>
+            <button class="apur-pg__tab" data-ep="creditos" type="button">POST /creditos</button>
+            <button class="apur-pg__tab" data-ep="pagamentos" type="button">POST /pagamentos</button>
+            <button class="apur-pg__tab" data-ep="recolhimentos" type="button">POST /recolhimentos</button>
+            <button class="apur-pg__tab" data-ep="situacao" type="button">GET /situacao</button>
+            <button class="apur-pg__tab" data-ep="rad" type="button">POST /rad</button>
+            <button class="apur-pg__tab" data-ep="pcont" type="button">POST /pcont</button>
+          </div>
+
+          <div class="apur-pg__grid">
+            <div class="apur-pg__form" id="pgForm"></div>
+            <div class="apur-pg__output">
+              <div class="apur-pg__validations" id="pgValid">
+                <i class="ph-fill ph-check-circle"></i> <strong>Preencha o formulário</strong> e veja o payload atualizar em tempo real.
+              </div>
+              <div class="apur-pg__block">
+                <div class="apur-pg__block-head">
+                  <span>URL do endpoint</span>
+                  <button class="apur-pg__copy" data-copy="pgUrl" type="button"><i class="ph ph-copy"></i> Copiar</button>
+                </div>
+                <pre id="pgUrl"></pre>
+              </div>
+              <div class="apur-pg__block" id="pgPayloadBlock">
+                <div class="apur-pg__block-head">
+                  <span>Request body (JSON)</span>
+                  <button class="apur-pg__copy" data-copy="pgPayload" type="button"><i class="ph ph-copy"></i> Copiar</button>
+                </div>
+                <pre id="pgPayload"></pre>
+              </div>
+              <div class="apur-pg__block">
+                <div class="apur-pg__block-head">
+                  <span>Comando curl</span>
+                  <button class="apur-pg__copy" data-copy="pgCurl" type="button"><i class="ph ph-copy"></i> Copiar</button>
+                </div>
+                <pre id="pgCurl"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="apur-callout apur-callout--info" style="margin-top:var(--space-lg);">
+          <i class="ph-fill ph-info"></i>
+          <strong>Como usar:</strong> escolha a API, preencha os campos e copie o <code>curl</code> ou o payload gerado para o seu ERP. Substitua <code>$TOKEN</code> pelo token OAuth2 obtido na API de autenticação da RFB e <code>{cnpj}</code> pelo CNPJ-base (8 dígitos) do estabelecimento matriz. Para testes, troque <code>api.receitafederal.gov.br/apuracao-cbs/v2/</code> por <code>api.receitafederal.gov.br/prr-apuracao-cbs/v2/</code> (Produção Restrita).
+        </div>
+      </section>
+
       <!-- Recursos oficiais -->
       <section class="apur-section">
         <h2 class="apur-section__title"><i class="ph ph-bookmarks"></i> Recursos oficiais</h2>
@@ -695,6 +792,7 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
       renderDict('dictRetorno', CDRETORNO, k => k);
       renderDict('dictErro', CODIGO_ERRO, k => k);
       initVisualizador();
+      initPlayground();
     });
 
     // ===== Visualizador do JSON da Apuração Assistida =====
@@ -895,6 +993,311 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
           }]
         }, null, 2);
       });
+    }
+
+    // ===== Playground de payloads (gera request body e curl para cada endpoint da API v2) =====
+    function initPlayground() {
+      const API_BASE = 'https://api.receitafederal.gov.br/apuracao-cbs/v2';
+      const EPS = {
+        debitos:       { method: 'POST', path: '/debitos/{cnpj}',       body: 'consulta',     label: 'Consulta de débitos de CBS' },
+        creditos:      { method: 'POST', path: '/creditos/{cnpj}',      body: 'consulta',     label: 'Consulta de créditos de CBS' },
+        pagamentos:    { method: 'POST', path: '/pagamentos/{cnpj}',    body: 'consulta',     label: 'Consulta de pagamentos de CBS' },
+        recolhimentos: { method: 'POST', path: '/recolhimentos/{cnpj}', body: 'consulta',     label: 'Consulta de recolhimentos (RAD)' },
+        situacao:      { method: 'GET',  path: '/situacao/{tiquete}',   body: 'none',         label: 'Consulta de situação da solicitação' },
+        rad:           { method: 'POST', path: '/rad/{cnpj}',           body: 'rad',          label: 'Geração de DARF para Recolhimento como Adquirente' },
+        pcont:         { method: 'POST', path: '/pcont/{cnpj}',         body: 'pcont',        label: 'Geração de DARF para pagamento como Contribuinte' }
+      };
+
+      // Estado por endpoint
+      const state = {
+        debitos:       { cnpj: '12345678', urlRetorno: '' },
+        creditos:      { cnpj: '12345678', urlRetorno: '' },
+        pagamentos:    { cnpj: '12345678', urlRetorno: '' },
+        recolhimentos: { cnpj: '12345678', urlRetorno: '' },
+        situacao:      { tiquete: '0a1b2c3d-4e5f-6789-abcd-ef0123456789' },
+        rad:           { cnpj: '12345678', urlRetorno: '', opcaoPagamento: 'PAGAMENTO_TOTAL', chaves: [ { chave: '35261112345678000195550010000012551123456789', valor: '150.00' } ] },
+        pcont:         { cnpj: '12345678', urlRetorno: '', pa: '08/2026', opcaoPagamento: 'PAGAMENTO_TOTAL', valorDarfParcial: '1500.75' }
+      };
+
+      let current = 'debitos';
+
+      const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+      const $ = id => document.getElementById(id);
+
+      // ----- Renderização do formulário por endpoint -----
+      function renderForm() {
+        const ep = EPS[current];
+        const s = state[current];
+        const parts = [];
+
+        if (ep.path.includes('{cnpj}')) {
+          parts.push(`
+            <div class="apur-pg__field">
+              <label>CNPJ base (8 dígitos) <small>path</small></label>
+              <input type="text" id="pgCnpj" value="${esc(s.cnpj)}" maxlength="8" placeholder="12345678">
+              <small class="apur-pg__hint">Informe apenas os 8 primeiros dígitos (matriz). A API resolve o estabelecimento.</small>
+            </div>`);
+        }
+        if (ep.path.includes('{tiquete}')) {
+          parts.push(`
+            <div class="apur-pg__field">
+              <label>tiqueteSolicitacao <small>path</small></label>
+              <input type="text" id="pgTiquete" value="${esc(s.tiquete)}" placeholder="UUID devolvido na abertura">
+              <small class="apur-pg__hint">Devolvido no retorno da chamada assíncrona (campo <code>tiqueteSolicitacao</code>).</small>
+            </div>`);
+        }
+
+        if (current === 'rad') {
+          parts.push(`
+            <div class="apur-pg__field">
+              <label>opcaoPagamento</label>
+              <select id="pgOpcao">
+                <option value="PAGAMENTO_TOTAL"${s.opcaoPagamento==='PAGAMENTO_TOTAL'?' selected':''}>PAGAMENTO_TOTAL</option>
+                <option value="PAGAMENTO_PARCIAL"${s.opcaoPagamento==='PAGAMENTO_PARCIAL'?' selected':''}>PAGAMENTO_PARCIAL</option>
+              </select>
+            </div>
+            <div class="apur-pg__field">
+              <label>chaveDFE + valorDarfParcial <small>1 a 99 chaves · até 100 caracteres cada</small></label>
+              <div class="apur-pg__chavelist" id="pgChaves"></div>
+              <button type="button" class="apur-pg__addchave" id="pgAddChave"><i class="ph ph-plus"></i> Adicionar chave</button>
+              <small class="apur-pg__hint">No PAGAMENTO_PARCIAL, <code>valorDarfParcial.length</code> deve ser igual a <code>chaveDFE.length</code>.</small>
+            </div>`);
+        }
+
+        if (current === 'pcont') {
+          parts.push(`
+            <div class="apur-pg__field">
+              <label>pa <small>período de apuração MM/AAAA</small></label>
+              <input type="text" id="pgPa" value="${esc(s.pa)}" placeholder="08/2026" maxlength="7">
+            </div>
+            <div class="apur-pg__field">
+              <label>opcaoPagamento</label>
+              <select id="pgOpcao">
+                <option value="PAGAMENTO_TOTAL"${s.opcaoPagamento==='PAGAMENTO_TOTAL'?' selected':''}>PAGAMENTO_TOTAL</option>
+                <option value="PAGAMENTO_PARCIAL"${s.opcaoPagamento==='PAGAMENTO_PARCIAL'?' selected':''}>PAGAMENTO_PARCIAL</option>
+              </select>
+            </div>
+            <div class="apur-pg__field" id="pgValorWrap">
+              <label>valorDarfParcial <small>número (18,2) — só no PAGAMENTO_PARCIAL</small></label>
+              <input type="text" id="pgValor" value="${esc(s.valorDarfParcial)}" placeholder="1500.75">
+            </div>`);
+        }
+
+        // urlRetorno (todos os POST)
+        if (ep.body !== 'none') {
+          parts.push(`
+            <div class="apur-pg__field">
+              <label>urlRetorno <small>webhook HTTPS (opcional)</small></label>
+              <input type="text" id="pgUrlRetorno" value="${esc(s.urlRetorno)}" placeholder="https://cliente.exemplo.com/webhooks/apuracao-cbs">
+              <small class="apur-pg__hint">Desde a v1.4 (09/12/2026), a URL deve ser HTTPS. Vazio = sem webhook (polling via /situacao).</small>
+            </div>`);
+        }
+
+        $('pgForm').innerHTML = parts.join('');
+
+        if (current === 'rad') renderChaves();
+        bindForm();
+      }
+
+      function renderChaves() {
+        const s = state.rad;
+        const box = $('pgChaves');
+        if (!box) return;
+        box.innerHTML = s.chaves.map((c, i) => `
+          <div class="apur-pg__chave-row">
+            <input type="text" data-idx="${i}" data-field="chave" value="${esc(c.chave)}" placeholder="Chave DF-e (NF-e 44 ou NFS-e 50)" maxlength="100">
+            <input type="text" data-idx="${i}" data-field="valor" value="${esc(c.valor)}" placeholder="Valor parcial">
+            <button type="button" data-rm="${i}" title="Remover">×</button>
+          </div>`).join('');
+        box.querySelectorAll('input').forEach(el => {
+          el.addEventListener('input', e => {
+            const i = +e.target.dataset.idx;
+            s.chaves[i][e.target.dataset.field] = e.target.value;
+            renderOutput();
+          });
+        });
+        box.querySelectorAll('button[data-rm]').forEach(b => {
+          b.addEventListener('click', e => {
+            const i = +e.target.dataset.rm;
+            s.chaves.splice(i, 1);
+            if (!s.chaves.length) s.chaves.push({ chave: '', valor: '' });
+            renderChaves();
+            renderOutput();
+          });
+        });
+      }
+
+      function bindForm() {
+        const s = state[current];
+        const ep = EPS[current];
+        const bind = (id, field) => { const el = $(id); if (el) el.addEventListener('input', e => { s[field] = e.target.value.trim(); renderOutput(); }); };
+        bind('pgCnpj', 'cnpj');
+        bind('pgTiquete', 'tiquete');
+        bind('pgPa', 'pa');
+        bind('pgValor', 'valorDarfParcial');
+        bind('pgUrlRetorno', 'urlRetorno');
+        const sel = $('pgOpcao');
+        if (sel) sel.addEventListener('change', e => { s.opcaoPagamento = e.target.value; renderOutput(); });
+        const add = $('pgAddChave');
+        if (add) add.addEventListener('click', () => {
+          if (state.rad.chaves.length >= 99) return;
+          state.rad.chaves.push({ chave: '', valor: '' });
+          renderChaves(); renderOutput();
+        });
+      }
+
+      // ----- Validações oficiais (RFB) -----
+      function validate() {
+        const s = state[current];
+        const errs = [];
+        const ok = [];
+
+        if (EPS[current].path.includes('{cnpj}')) {
+          if (!/^\d{8}$/.test(s.cnpj || '')) errs.push('CNPJ base deve ter exatamente 8 dígitos numéricos.');
+          else ok.push('CNPJ base válido (8 dígitos).');
+        }
+        if (EPS[current].path.includes('{tiquete}')) {
+          if (!(s.tiquete || '').trim()) errs.push('tiqueteSolicitacao é obrigatório.');
+          else ok.push('tiqueteSolicitacao informado.');
+        }
+        if (EPS[current].body !== 'none' && s.urlRetorno && !/^https:\/\/\S+/i.test(s.urlRetorno)) {
+          errs.push('urlRetorno deve começar com https:// (exigido desde a v1.4 das APIs assíncronas).');
+        }
+
+        if (current === 'rad') {
+          const chaves = s.chaves.filter(c => (c.chave || '').trim());
+          if (chaves.length < 1) errs.push('Informe pelo menos 1 chave DF-e.');
+          if (chaves.length > 99) errs.push(`Quantidade máxima de chaveDFE é 99 (informadas: ${chaves.length}).`);
+          chaves.forEach((c, i) => { if (c.chave.length > 100) errs.push(`chaveDFE[${i}] tem ${c.chave.length} caracteres (máx. 100).`); });
+          if (s.opcaoPagamento === 'PAGAMENTO_PARCIAL') {
+            const valores = chaves.map(c => parseFloat((c.valor || '').replace(',', '.')));
+            if (valores.some(v => isNaN(v) || v <= 0)) errs.push('Em PAGAMENTO_PARCIAL, todos os valorDarfParcial devem ser > 0.');
+            else {
+              const soma = valores.reduce((a, b) => a + b, 0);
+              if (soma < 10) errs.push(`A soma dos valores principais deve ser no mínimo R$ 10,00 (informada: R$ ${soma.toFixed(2).replace('.', ',')}). Retorno: DADOS_PAGAMENTO_RAD_INVALIDOS.`);
+              else ok.push(`Soma de valorDarfParcial: R$ ${soma.toFixed(2).replace('.', ',')} (≥ R$ 10,00).`);
+            }
+          } else if (chaves.length) {
+            ok.push(`${chaves.length} chave(s) DF-e em PAGAMENTO_TOTAL (valorDarfParcial omitido).`);
+          }
+        }
+
+        if (current === 'pcont') {
+          if (!/^(0[1-9]|1[0-2])\/\d{4}$/.test(s.pa || '')) errs.push('pa deve estar no formato MM/AAAA (ex.: 08/2026).');
+          else ok.push('Período de apuração em formato válido.');
+          if (s.opcaoPagamento === 'PAGAMENTO_PARCIAL') {
+            const v = parseFloat((s.valorDarfParcial || '').replace(',', '.'));
+            if (isNaN(v) || v <= 0) errs.push('valorDarfParcial deve ser > 0 em PAGAMENTO_PARCIAL.');
+            else if (v < 10) errs.push(`valorDarfParcial deve ser no mínimo R$ 10,00 (informado: R$ ${v.toFixed(2).replace('.', ',')}).`);
+            else ok.push(`valorDarfParcial: R$ ${v.toFixed(2).replace('.', ',')} (≥ R$ 10,00).`);
+          }
+        }
+        return { errs, ok };
+      }
+
+      // ----- Montagem do payload JSON -----
+      function buildBody() {
+        const s = state[current];
+        if (EPS[current].body === 'none') return null;
+
+        if (current === 'rad') {
+          const chaves = s.chaves.filter(c => (c.chave || '').trim());
+          const body = {
+            urlRetorno: s.urlRetorno || '',
+            chaveDFE: chaves.map(c => c.chave),
+            opcaoPagamento: s.opcaoPagamento
+          };
+          if (s.opcaoPagamento === 'PAGAMENTO_PARCIAL') {
+            body.valorDarfParcial = chaves.map(c => +parseFloat((c.valor || '0').replace(',', '.')).toFixed(2));
+          }
+          return body;
+        }
+        if (current === 'pcont') {
+          const body = {
+            urlRetorno: s.urlRetorno || '',
+            pa: s.pa,
+            opcaoPagamento: s.opcaoPagamento
+          };
+          if (s.opcaoPagamento === 'PAGAMENTO_PARCIAL') {
+            body.valorDarfParcial = +parseFloat((s.valorDarfParcial || '0').replace(',', '.')).toFixed(2);
+          }
+          return body;
+        }
+        // Consultas: urlRetorno (opcional)
+        return { urlRetorno: s.urlRetorno || '' };
+      }
+
+      function buildUrl() {
+        const s = state[current];
+        return API_BASE + EPS[current].path
+          .replace('{cnpj}', s.cnpj || '{cnpj}')
+          .replace('{tiquete}', s.tiquete || '{tiquete}');
+      }
+
+      function buildCurl(url, body, method) {
+        const lines = [`curl --location --request ${method} '${url}'`,
+                       `  --header 'Authorization: Bearer $TOKEN'`];
+        if (body) {
+          lines.push(`  --header 'Content-Type: application/json'`);
+          lines.push(`  --data '${JSON.stringify(body)}'`);
+        }
+        return lines.join(' \\\n');
+      }
+
+      // ----- Render do output -----
+      function renderOutput() {
+        const { errs, ok } = validate();
+        const box = $('pgValid');
+        if (errs.length) {
+          box.className = 'apur-pg__validations err';
+          box.innerHTML = `<i class="ph-fill ph-warning-circle"></i> <strong>${errs.length} problema(s) encontrado(s):</strong><ul>${errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul>`;
+        } else {
+          box.className = 'apur-pg__validations';
+          box.innerHTML = `<i class="ph-fill ph-check-circle"></i> <strong>Payload válido conforme as regras da RFB.</strong>${ok.length ? `<ul>${ok.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}`;
+        }
+
+        const url = buildUrl();
+        const body = buildBody();
+        const payloadBlock = $('pgPayloadBlock');
+        $('pgUrl').textContent = `${EPS[current].method} ${url}`;
+
+        if (body !== null) {
+          payloadBlock.style.display = '';
+          $('pgPayload').textContent = JSON.stringify(body, null, 2);
+        } else {
+          payloadBlock.style.display = 'none';
+        }
+        $('pgCurl').textContent = buildCurl(url, body, EPS[current].method);
+      }
+
+      // ----- Tabs -----
+      $('pgTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.apur-pg__tab');
+        if (!btn) return;
+        $('pgTabs').querySelectorAll('.apur-pg__tab').forEach(b => b.classList.toggle('active', b === btn));
+        current = btn.dataset.ep;
+        renderForm();
+        renderOutput();
+      });
+
+      // ----- Copiar -----
+      document.querySelectorAll('.apur-pg__copy').forEach(b => {
+        b.addEventListener('click', async () => {
+          const txt = $(b.dataset.copy).textContent;
+          try {
+            await navigator.clipboard.writeText(txt);
+            b.classList.add('copied');
+            const orig = b.innerHTML;
+            b.innerHTML = '<i class="ph ph-check"></i> Copiado';
+            setTimeout(() => { b.classList.remove('copied'); b.innerHTML = orig; }, 1800);
+          } catch (_) {
+            b.innerHTML = '<i class="ph ph-x"></i> Falhou';
+          }
+        });
+      });
+
+      renderForm();
+      renderOutput();
     }
   </script>
 
