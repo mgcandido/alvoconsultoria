@@ -179,13 +179,13 @@
           </div>
           <div class="cron-now__card">
             <span class="cron-now__card-label">Próximo marco</span>
-            <strong>15/dez/2026</strong>
-            <span class="cron-now__card-sub">Senado deve fixar alíquota de referência da CBS</span>
+            <strong>01/jan/2027</strong>
+            <span class="cron-now__card-sub">Destaque de CBS 10,4% + IBS 0,1% nos documentos, em teste até 28/02</span>
           </div>
           <div class="cron-now__card">
             <span class="cron-now__card-label">CBS começa a ser cobrada</span>
             <strong id="cronDaysToCbs">—</strong>
-            <span class="cron-now__card-sub">dias até 01/jan/2027</span>
+            <span class="cron-now__card-sub">dias até 01/mar/2027</span>
           </div>
           <div class="cron-now__card">
             <span class="cron-now__card-label">Sistema pleno</span>
@@ -328,9 +328,9 @@
             <p>Projeção metodológica de 27,91% (CBS 9,21% + IBS 18,70%) para 2027.</p>
           </div>
           <div class="cron-legal__item">
-            <span class="cron-legal__tag">TCU</span>
-            <strong>Cálculo oficial 28/10/2026</strong>
-            <p>CBS de referência fixada em 11,3% (11,3468%) com redutor de 44,2% em compras públicas.</p>
+            <span class="cron-legal__tag">Senado</span>
+            <strong>Resolução nº 61/2026</strong>
+            <p>CBS de referência de 10,5% para 2027 (o TCU havia calculado 11,3%), com redutor de 39,7% em compras públicas. A cobrança na transição é de 10,4% (redução de 0,1 ponto, art. 347 da LC 214/2025).</p>
           </div>
           <div class="cron-legal__item">
             <span class="cron-legal__tag">Técnico</span>
@@ -345,11 +345,11 @@
         <h2 class="section-title"><i class="ph ph-question"></i> Perguntas frequentes</h2>
         <details class="cron-faq__item">
           <summary>Já estou pagando CBS e IBS em 2026?</summary>
-          <p>Não. 2026 é fase de teste: CBS a 0,9% e IBS a 0,1% são destacados nos documentos fiscais, mas compensáveis com PIS/COFINS, com impacto adicional líquido próximo de zero. A cobrança efetiva da CBS começa em 01/jan/2027.</p>
+          <p>Não. 2026 é fase de teste: CBS a 0,9% e IBS a 0,1% são destacados nos documentos fiscais, mas compensáveis com PIS/COFINS, com impacto adicional líquido próximo de zero. O destaque de CBS e IBS segue em teste até 28/02/2027, sem recolhimento. A incidência e a cobrança começam em 01/03/2027, conforme o comunicado conjunto da Receita Federal e do CGIBS (dez/2026).</p>
         </details>
         <details class="cron-faq__item">
           <summary>Qual será a alíquota definitiva da CBS em 2027?</summary>
-          <p>Em 28/10/2026 o TCU calculou 11,3% (11,3468%) de referência. O Senado tem até 15/12/2026 para fixar o percentual por Resolução; se não deliberar, prevalece o cálculo do TCU. Na transição 2027–2028, há redutor de 0,1 ponto — a alíquota efetiva fica em ~11,2%.</p>
+          <p>A Resolução do Senado nº 61/2026 fixou a referência da CBS de 2027 em 10,5% (o TCU havia calculado 11,3%). Na transição 2027–2028 há redução de 0,1 ponto, então a CBS cobrada é de 10,4%, e o IBS fica em 0,1% (0,05% estadual + 0,05% municipal). A resolução vale só para 2027; a referência de 2028 em diante ainda depende de novo ato.</p>
         </details>
         <details class="cron-faq__item">
           <summary>Quando o ICMS e o ISS serão extintos?</summary>
@@ -471,12 +471,12 @@
       2026: { fase:'Fase de teste', cls:'test',
         desc:'Período de homologação do novo sistema. Já é obrigatório emitir a NF-e com os campos de IBS e CBS, mas as alíquotas de teste são compensadas com PIS/COFINS — impacto adicional líquido próximo de zero.',
         rates:[['CBS','0,9% (teste)'],['IBS','0,1% (teste)'],['ICMS/ISS','100%'],['PIS/COFINS','ativos']],
-        marcos:['LC 227/2026 publicada (jan)','Decreto nº 12.955/2026 regulamenta a CBS (abr)','Resolução CGIBS nº 6/2026 regulamenta o IBS (abr)','Resolução CGIBS nº 14/2026 projeta 27,91% para 2027 (jul)','TCU calcula CBS em 11,3% (28/out)','Prazo do Senado para fixar alíquota: 15/dez'],
-        acoes:['Adequar ERP aos novos campos (CST IBS/CBS, cClassTrib)','Mapear NCM/CNAE → cClassTrib','Treinar equipe fiscal','Simular impacto com CBS 8,8% e 11,3%'] },
+        marcos:['LC 227/2026 publicada (jan)','Decreto nº 12.955/2026 regulamenta a CBS (abr)','Resolução CGIBS nº 6/2026 regulamenta o IBS (abr)','Resolução CGIBS nº 14/2026 projeta 27,91% para 2027 (jul)','TCU calcula CBS em 11,3% (28/out)','Senado fixa CBS de 2027 em 10,5% — Resolução nº 61/2026 (dez)','Comunicado RFB/CGIBS: cobrança em 01/03/2027 (dez)'],
+        acoes:['Adequar ERP aos novos campos (CST IBS/CBS, cClassTrib)','Mapear NCM/CNAE → cClassTrib','Treinar equipe fiscal','Simular impacto com CBS 8,8% e 10,5%','Regularizar CNPJ técnico e habilitações até 28/02/2027'] },
       2027: { fase:'CBS plena', cls:'cbs',
-        desc:'A CBS passa a ser cobrada integralmente e PIS/COFINS são extintos. ICMS e ISS continuam 100%. O IBS segue em teste (0,1%). Começam também o Imposto Seletivo e a adesão facultativa ao split payment (B2B).',
-        rates:[['CBS','11,3% (TCU) · ~11,2% efetiva'],['IBS','0,1% (teste)'],['ICMS/ISS','100%'],['PIS/COFINS','extintos']],
-        marcos:['CBS em vigor conforme Resolução do Senado (ou cálculo do TCU)','PIS/COFINS extintos','EFD-CBS obrigatória','Imposto Seletivo passa a incidir','Split payment facultativo em operações B2B'],
+        desc:'A CBS passa a ser cobrada a partir de 01/03/2027 (janeiro e fevereiro são de teste, sem recolhimento) e PIS/COFINS são extintos. ICMS e ISS continuam 100%. O IBS segue em teste (0,1%). Começam também o Imposto Seletivo e a adesão facultativa ao split payment (B2B).',
+        rates:[['CBS','10,5% referência · 10,4% cobrada'],['IBS','0,1% (teste)'],['ICMS/ISS','100%'],['PIS/COFINS','extintos']],
+        marcos:['Destaque de CBS e IBS em teste até 28/02/2027; cobrança a partir de 01/03/2027','PIS/COFINS extintos','EFD-CBS obrigatória','Imposto Seletivo passa a incidir','Split payment facultativo em operações B2B'],
         acoes:['Iniciar a apuração da CBS','Decidir, no Simples Nacional, entre DAS ou regime regular','Revisar precificação e contratos','Ajustar fluxo de caixa para o split payment'] },
       2028: { fase:'CBS plena', cls:'cbs',
         desc:'Ano de consolidação do novo regime federal. A CBS está em alíquota cheia, o ICMS/ISS permanecem integrais e o IBS continua em teste, preparando a redução dos tributos estaduais e municipais que começará em 2029.',
@@ -552,7 +552,7 @@
       document.getElementById('cronYear').textContent = anoAtual;
       const fase = CRON_ANOS[anoPivot]?.fase || 'Preparação';
       document.getElementById('cronPhaseName').textContent = `${fase} · ${anoAtual}`;
-      document.getElementById('cronDaysToCbs').textContent = daysUntil('2027-01-01');
+      document.getElementById('cronDaysToCbs').textContent = daysUntil('2027-03-01');
       initYearNav();
       renderYearDetail(anoPivot);
       if (typeof renderCronograma === 'function') renderCronograma();
