@@ -194,7 +194,7 @@
           <span class="apur-tag apur-tag--official">Decreto nº 12.955/2026</span>
           <span class="apur-tag">LC 214/2025</span>
           <span class="apur-tag">LC 227/2026</span>
-          <span class="apur-tag">API v2.0 · nov/2026</span>
+          <span class="apur-tag">API v2.0 · atualizada em dez/2026</span>
           <span class="apur-tag">Produção restrita</span>
         </div>
       </section>
@@ -424,6 +424,7 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
             <ul>
               <li><b>1.0</b> · 03/09/2026 — versão inicial</li>
               <li><b>1.1</b> · 14/10/2026 — payload do webhook e fluxo da urlAssinada</li>
+              <li><b>1.2</b> · 11/12/2026 — ajuste de formatação da seção 7</li>
             </ul>
           </div>
           <div class="apur-ver">
@@ -432,7 +433,9 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
               <li><b>1.0</b> · 03/09/2026</li>
               <li><b>1.1</b> · 17/09/2026 — exemplos</li>
               <li><b>1.2</b> · 14/10/2026 — webhook</li>
-              <li><b>1.3</b> · 13/11/2026 — schema JSON</li>
+              <li><b>1.3</b> · 03/12/2026 — schema JSON do arquivo de retorno</li>
+              <li><b>1.4</b> · 09/12/2026 — HTTPS obrigatório na urlRetorno (webhook)</li>
+              <li><b>1.5</b> · 11/12/2026 — URL de Produção Restrita e tabela de domínio da origem do débito e do tipo do documento</li>
             </ul>
           </div>
           <div class="apur-ver">
@@ -441,7 +444,9 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
               <li><b>1.0</b> · 03/09/2026</li>
               <li><b>1.1</b> · 17/09/2026</li>
               <li><b>1.2</b> · 14/10/2026</li>
-              <li><b>1.3</b> · 13/11/2026</li>
+              <li><b>1.3</b> · 03/12/2026 — schema JSON do arquivo de retorno</li>
+              <li><b>1.4</b> · 09/12/2026 — HTTPS obrigatório na urlRetorno (webhook)</li>
+              <li><b>1.5</b> · 11/12/2026 — URL de Produção Restrita e tabela de domínio da origem do débito e do tipo do documento</li>
             </ul>
           </div>
           <div class="apur-ver">
@@ -450,13 +455,45 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
               <li><b>1.0</b> · 03/09/2026</li>
               <li><b>1.1</b> · 17/09/2026</li>
               <li><b>1.2</b> · 14/10/2026</li>
-              <li><b>1.3</b> · 13/11/2026</li>
+              <li><b>1.3</b> · 03/12/2026 — schema JSON do arquivo de retorno</li>
+              <li><b>1.4</b> · 09/12/2026 — HTTPS obrigatório na urlRetorno (webhook)</li>
+              <li><b>1.5</b> · 11/12/2026 — URL de Produção Restrita</li>
+            </ul>
+          </div>
+          <div class="apur-ver">
+            <h4>Recolhimentos (RAD)</h4>
+            <ul>
+              <li><b>1.0</b> · 03/09/2026</li>
+              <li><b>1.1</b> · 17/09/2026</li>
+              <li><b>1.2</b> · 14/10/2026</li>
+              <li><b>1.3</b> · 03/12/2026 — schema JSON do arquivo de retorno</li>
+              <li><b>1.4</b> · 09/12/2026 — HTTPS obrigatório na urlRetorno</li>
+              <li><b>1.5</b> · 11/12/2026 — URL de Produção Restrita</li>
+            </ul>
+          </div>
+          <div class="apur-ver">
+            <h4>Situação da solicitação</h4>
+            <ul>
+              <li><b>1.2</b> · 14/10/2026 — payload de retorno</li>
+              <li><b>1.3</b> · 27/11/2026 — erros das APIs de DARF (PCONT e RAD)</li>
+              <li><b>1.4</b> · 11/12/2026 — URL de Produção Restrita</li>
             </ul>
           </div>
           <div class="apur-ver">
             <h4>DARF PCONT</h4>
             <ul>
-              <li><b>1.0</b> · 13/11/2026 — versão inicial (síncrono)</li>
+              <li><b>1.0</b> · 13/11/2026 — versão inicial</li>
+              <li><b>1.1</b> · 07/12/2026 — campo urlRetorno (agora assíncrono)</li>
+              <li><b>1.2</b> · 11/12/2026 — URL de Produção Restrita</li>
+            </ul>
+          </div>
+          <div class="apur-ver">
+            <h4>DARF RAD (adquirente)</h4>
+            <ul>
+              <li><b>1.0</b> · 13/11/2026 — versão inicial</li>
+              <li><b>1.1</b> · 07/12/2026 — campo urlRetorno</li>
+              <li><b>1.2</b> · 11/12/2026 — URL de Produção Restrita</li>
+              <li><b>1.3</b> · 17/12/2026 — correção do tamanho de chaveDFE e do texto de valorDarfParcial</li>
             </ul>
           </div>
         </div>
@@ -498,6 +535,9 @@ curl -X POST 'https://api.receitafederal.gov.br/apuracao-cbs/v2/debitos/<span cl
             <li><strong>Apresentação da apuração pela RFB:</strong> até o <strong>dia 15</strong> do mês seguinte (regra geral), ou <strong>dia 20</strong> para contribuintes obrigados à DeRE — art. 46 do Decreto nº 12.955/2026.</li>
             <li><strong>Tempo máximo de processamento</strong> de uma solicitação assíncrona: <strong>240 minutos</strong>. Excedido o prazo, a solicitação vai para erro.</li>
             <li><strong>Disponibilidade do arquivo</strong> na urlAssinada: <strong>48 horas</strong> após o aviso de pronto.</li>
+            <li><strong>Webhook em HTTPS:</strong> desde a versão 1.4 (09/12/2026) a <code>urlRetorno</code> deve usar HTTPS.</li>
+            <li><strong>Produção Restrita:</strong> para testes, use o caminho <code>/prr-apuracao-cbs/v2/</code> no lugar de <code>/apuracao-cbs/v2/</code>.</li>
+            <li><strong>Início da cobrança:</strong> a incidência e o recolhimento da CBS começam em 01/03/2027; até 28/02/2027 o destaque nos documentos é só de teste (comunicado conjunto RFB/CGIBS, dez/2026).</li>
             <li><strong>Janela de consulta</strong> de débitos/créditos/pagamentos: se houve consulta concluída nos últimos 3 meses, retorna só inclusões/atualizações desde a última consulta (limitado aos últimos <strong>8 dias</strong>). Sem consulta concluída, começa no 1º dia do mês corrente.</li>
             <li><strong>Prescrição do pedido de ressarcimento de crédito:</strong> conforme o art. 47 e seguintes da LC 214/2025 (verifique a contagem no seu caso).</li>
           </ul>
